@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <title>LOGIN • Ruang Peduli Siswa</title>
+</head>
+<body>
+  <div id="container" class="flex w-full min-h-screen justify-center items-center bg-gradient-to-br from-[#F3EFE0] via-[#ECE9DA] to-[#DCE3D3]">
+      <div id="login" class="w-[90%] md:w-[60%] h-[245px] <%= error ? 'h-[500px]' : 'h-[245px]' %> bg-[#FDFCF5] p-[10px] flex flex-col justify-start items-center rounded-4xl overflow-hidden transition-all duration-500 ease-in-out shadow-sm border border-[#CBC0AC]">
+        <div class="text-[#6B705C] text-center w-[85%] md:w-[70%]">
+          <p class="text-[#2C3531] font-bold text-2xl md:text-4xl my-4">SMKN 8 MALANG • LAYANAN DUKUNGAN SISWA</p>
+          <div class="my-4 text-sm">
+            <p class="font-bold text-[#2C3531]">Ruang Peduli Siswa</p>
+            <p>Aplikasi Pendataan Kondisi & Dukungan Siswa</p>
+            <p class="mt-2">Ruang aman bagi siswa SMKN 8 Malang untuk menyampaikan kondisi tempat tinggal, keluarga, maupun kendala belajar secara rahasia dan tanpa penghakiman.</p>
+            <p>Privasi Terjaga: Siswa hanya dapat mengakses data miliknya sendiri berbasis sesi autentikasi.</p>
+            <p>Opsi Nyaman: Tersedia pilihan "Tidak Ingin Menjawab" untuk pertanyaan sensitif.</p>
+          </div>
+        </div>
+
+        <div class="flex flex-col text-[#2C3531] text-center font-semibold mb-4 w-[85%] md:w-[55%]">
+          <div class="my-2">
+            <button id="masukBtn" type="button" class="bg-[#A3B18A] px-4 py-2 rounded-lg text-center transition-all duration-300 cursor-pointer">
+              <%= error ? 'Kembali': 'Masuk Ke Akun Anda' %>
+            </button>
+            <p class="text-xs text-[#6B705C] mt-1">Gunakan username dan password yang telah terdaftar di sistem.</p>
+          </div>
+
+          <% if (error) { %>
+            <div class="bg-red-100 border border-red-300 text-red-700 text-xs px-3 py-2 rounded-xl my-2">
+              <%= error %>
+            </div>
+          <% } %>
+          <% if (typeof success !== 'undefined' && success) { %>
+            <div class="bg-[#CFE1D3] border border-[#588157] text-[#356942] text-xs px-3 py-2 rounded-xl my-2">
+              <%= success %>
+            </div>
+          <% } %>
+
+          <div id="formLoginBox" class="flex flex-col <%= error ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4' %> transition-all duration-500 ease-out">
+            <form id="formLogin" action="/login" method="POST" class="mb-4 flex flex-col gap-2">
+              <label for="username" class="text-start text-sm">Username</label>
+              <input type="text" name="username" required placeholder="Masukan username dengan benar" class="border outline-none p-2 rounded-xl border-[#CBC0AC] bg-white text-sm">
+              <label for="password" class="text-start text-sm">Password</label>
+              <input type="password" name="password" required placeholder="Masukan password dengan benar" class="border outline-none p-2 rounded-xl border-[#CBC0AC] bg-white text-sm">
+            </form>
+            <button id="btnMasukApk" type="submit" form="formLogin" class="bg-[#A3B18A] p-2.5 rounded-xl hover:bg-[#84A98C] hover:text-white duration-500 cursor-pointer">
+              Masuk Ke Aplikasi →
+            </button>
+            <p class="text-xs text-[#6B705C] mt-3 font-normal">
+                Belum punya akun? <a href="/register" class="font-bold text-[#588157] hover:underline">Buat Akun Baru</a>
+            </p>
+          </div>
+        </div>
+      </div>
+  </div>
+  <script src="/script.js"></script>
+</body>
+</html>

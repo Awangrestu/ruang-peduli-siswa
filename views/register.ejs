@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <title>BUAT AKUN • Ruang Peduli Siswa</title>
+</head>
+<body>
+  <div class="flex w-full min-h-screen justify-center items-center p-6 bg-gradient-to-br from-[#F3EFE0] via-[#ECE9DA] to-[#DCE3D3]">
+    <div class="w-full max-w-md bg-[#FDFCF5] p-6 md:p-8 rounded-3xl shadow-sm border border-[#CBC0AC] text-[#2C3531]">
+      
+      <div class="text-center mb-6">
+        <p class="text-xs font-bold tracking-wider text-[#588157] uppercase">SMKN 8 MALANG</p>
+        <h1 class="text-2xl font-bold text-[#2C3531] mt-1">Buat Akun Siswa</h1>
+        <p class="text-xs text-[#6B705C] mt-1">Daftarkan dirimu untuk mengakses layanan Ruang Peduli Siswa.</p>
+      </div>
+
+      <% if (error) { %>
+        <div class="bg-red-100 border border-red-300 text-red-700 text-xs px-3 py-2.5 rounded-xl mb-4 text-center">
+          <%= error %>
+        </div>
+      <% } %>
+
+      <form action="/register" method="POST" class="flex flex-col gap-3 text-sm font-semibold">
+        <div>
+          <label for="nama" class="block mb-1">Nama Lengkap</label>
+          <input type="text" id="nama" name="nama" required placeholder="Contoh: Ahmad Fauzi" class="w-full border outline-none p-2.5 rounded-xl border-[#CBC0AC] bg-white font-normal focus:border-[#588157]">
+        </div>
+
+        <div>
+          <label for="kelas" class="block mb-1">Kelas</label>
+          <input type="text" id="kelas" name="kelas" required placeholder="Contoh: XI RPL 1" class="w-full border outline-none p-2.5 rounded-xl border-[#CBC0AC] bg-white font-normal focus:border-[#588157]">
+        </div>
+
+        <div>
+          <label for="username" class="block mb-1">Username</label>
+          <input type="text" id="username" name="username" required placeholder="Buat username tanpa spasi" class="w-full border outline-none p-2.5 rounded-xl border-[#CBC0AC] bg-white font-normal focus:border-[#588157]">
+        </div>
+
+        <div>
+          <label for="password" class="block mb-1">Password</label>
+          <input type="password" id="password" name="password" required placeholder="Minimal 6 karakter" class="w-full border outline-none p-2.5 rounded-xl border-[#CBC0AC] bg-white font-normal focus:border-[#588157]">
+        </div>
+
+        <div>
+          <label for="konfirmasi_password" class="block mb-1">Konfirmasi Password</label>
+          <input type="password" id="konfirmasi_password" name="konfirmasi_password" required placeholder="Ulangi password" class="w-full border outline-none p-2.5 rounded-xl border-[#CBC0AC] bg-white font-normal focus:border-[#588157]">
+        </div>
+
+        <button type="submit" class="mt-2 bg-[#A3B18A] hover:bg-[#588157] text-white font-semibold p-2.5 rounded-xl duration-300 cursor-pointer">
+          Daftar Akun →
+        </button>
+      </form>
+
+      <p class="text-xs text-center text-[#6B705C] mt-5">
+        Sudah punya akun? 
+        <a href="/login" class="font-bold text-[#588157] hover:underline">Masuk di sini</a>
+      </p>
+
+    </div>
+  </div>
+</body>
+</html>
